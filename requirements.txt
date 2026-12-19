@@ -1,0 +1,10 @@
+torch>=2.4
+torchvision
+ultralytics==8.4.249
+streamlit>=1.40,<2
+numpy
+Pillow
+PyYAML
+matplotlib
+onnx
+onnxruntime

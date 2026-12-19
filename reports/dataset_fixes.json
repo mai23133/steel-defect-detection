@@ -1,0 +1,16 @@
+{
+  "fingerprint": "d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d",
+  "images_before": 709,
+  "images_after": 709,
+  "boxes_before": 1197,
+  "boxes_after": 1198,
+  "fixes": [
+    {
+      "file": "train/labels/img_02_3403404500_01254_jpg.rf.9dbad5fb7fbd4c5a1dfc8d1de292ef89.txt",
+      "line": 3,
+      "original": "1 0.98828125 0.594 0.99951171875 0.596 0.99951171875 0.547 0.98828125 0.549 0.98095703125 0.565 0.98193359375 0.585 0.98828125 0.594",
+      "corrected": "1 0.990234375 0.5715 0.0185546875 0.04899999999999993",
+      "method": "axis-aligned min/max envelope"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+baseline: configs/baseline.yaml
+shared: {batch: 2}
+runs:
+  baseline: {}
+  longer: {epochs: 100}
+  lower_lr: {epochs: 100, lr0: 0.001}
+  small: {epochs: 100, lr0: 0.001, model: yolo26s.pt}

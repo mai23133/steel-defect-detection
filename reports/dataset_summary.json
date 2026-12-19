@@ -1,0 +1,301 @@
+{
+  "names": {
+    "0": "crescent_gap",
+    "1": "punching_hole",
+    "2": "welding_line"
+  },
+  "source": {
+    "workspace": "ai-project-o9y8q",
+    "project": "steel-surface-defect-ejtjk",
+    "version": 1,
+    "license": "CC BY 4.0",
+    "url": "https://universe.roboflow.com/ai-project-o9y8q/steel-surface-defect-ejtjk/dataset/1"
+  },
+  "splits": {
+    "train": {
+      "images": 496,
+      "boxes": {
+        "welding_line": 378,
+        "crescent_gap": 220,
+        "punching_hole": 240
+      },
+      "empty_labels": [],
+      "missing_labels": []
+    },
+    "val": {
+      "images": 142,
+      "boxes": {
+        "crescent_gap": 64,
+        "welding_line": 105,
+        "punching_hole": 68
+      },
+      "empty_labels": [],
+      "missing_labels": []
+    },
+    "test": {
+      "images": 71,
+      "boxes": {
+        "welding_line": 51,
+        "crescent_gap": 30,
+        "punching_hole": 41
+      },
+      "empty_labels": [],
+      "missing_labels": []
+    }
+  },
+  "resolutions": {
+    "2048x1000": 709
+  },
+  "boxes": {
+    "crescent_gap": 314,
+    "punching_hole": 349,
+    "welding_line": 534
+  },
+  "issues": [
+    [
+      "train/labels/img_02_3403404500_01254_jpg.rf.9dbad5fb7fbd4c5a1dfc8d1de292ef89.txt",
+      3,
+      "Expected 4 bounding box values; found 14 (check polygon format)"
+    ]
+  ],
+  "cross_split_duplicates": [],
+  "total_images": 709,
+  "fingerprint": "6076b2fbeb98d9ea168ba759055a471c67da30a665c8cbcc86971beb6c02dae7",
+  "samples": [
+    [
+      "/home/mai/Projects/steel-defect-detection/dataset/train/images/img_01_424799300_01133_jpg.rf.d4fef77337685e2d03957bfb5c0024ce.jpg",
+      [
+        [
+          "welding_line",
+          [
+            0.9599609375,
+            0.78115,
+            0.080078125,
+            0.04549000000000001
+          ]
+        ],
+        [
+          "crescent_gap",
+          [
+            0.8828125,
+            0.7502000000000001,
+            0.0859375,
+            0.4996
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/dataset/train/images/img_01_424799600_00002_jpg.rf.214fabf0097ebbe4d0834e3b8f7059f7.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.86962890625,
+            0.8982,
+            0.0732421875,
+            0.20359999999999992
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/dataset/train/images/img_01_424826300_00950_jpg.rf.273fd9c801cb8fb2b2677c05e623190d.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.63359375,
+            0.2092,
+            0.10312499999999991,
+            0.4184
+          ]
+        ],
+        [
+          "welding_line",
+          [
+            0.83642578125,
+            0.14645,
+            0.3271484375,
+            0.04410000000000001
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/dataset/train/images/img_01_424826800_00002_jpg.rf.1808ef833ccd8e5560bf7cd89d40ad22.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.66640625,
+            0.16019999999999998,
+            0.07499999999999996,
+            0.32039999999999996
+          ]
+        ],
+        [
+          "welding_line",
+          [
+            0.84814453125,
+            0.06729,
+            0.3037109375,
+            0.03377000000000001
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/dataset/train/images/img_01_424826800_00003_jpg.rf.6519a89abb2d185359e294f7cf11aba3.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.66962890625,
+            0.9032,
+            0.06386718750000009,
+            0.1935999999999999
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/dataset/train/images/img_01_425006100_00947_jpg.rf.07e1a9c268f0afe0b69df2459f472ead.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.2884765625,
+            0.8112,
+            0.06523437499999996,
+            0.37759999999999994
+          ]
+        ],
+        [
+          "welding_line",
+          [
+            0.65625,
+            0.87551,
+            0.6875,
+            0.03421000000000004
+          ]
+        ]
+      ]
+    ]
+  ],
+  "shared_filename_prefixes": {
+    "img_01_424799600": [
+      "test",
+      "train"
+    ],
+    "img_01_425007500": [
+      "train",
+      "val"
+    ],
+    "img_01_425392100": [
+      "train",
+      "val"
+    ],
+    "img_01_425501900": [
+      "test",
+      "train"
+    ],
+    "img_01_425503100": [
+      "train",
+      "val"
+    ],
+    "img_01_425503400": [
+      "test",
+      "train"
+    ],
+    "img_01_425503600": [
+      "train",
+      "val"
+    ],
+    "img_01_425609500": [
+      "train",
+      "val"
+    ],
+    "img_02_425501900": [
+      "train",
+      "val"
+    ],
+    "img_02_436164000": [
+      "train",
+      "val"
+    ],
+    "img_04_425501700": [
+      "train",
+      "val"
+    ],
+    "img_04_425501800": [
+      "train",
+      "val"
+    ],
+    "img_04_425502300": [
+      "train",
+      "val"
+    ],
+    "img_04_425622400": [
+      "train",
+      "val"
+    ],
+    "img_05_424798500": [
+      "test",
+      "train"
+    ],
+    "img_05_424799400": [
+      "train",
+      "val"
+    ],
+    "img_05_425503800": [
+      "train",
+      "val"
+    ],
+    "img_05_425505500": [
+      "test",
+      "train"
+    ],
+    "img_05_425608200": [
+      "train",
+      "val"
+    ],
+    "img_05_425614600": [
+      "train",
+      "val"
+    ],
+    "img_07_4406645900": [
+      "train",
+      "val"
+    ],
+    "img_08_424799400": [
+      "train",
+      "val"
+    ],
+    "img_08_425502600": [
+      "train",
+      "val"
+    ],
+    "img_08_425503800": [
+      "test",
+      "train"
+    ],
+    "img_08_425504800": [
+      "train",
+      "val"
+    ],
+    "img_08_425608200": [
+      "train",
+      "val"
+    ],
+    "img_05_425502900": [
+      "test",
+      "val"
+    ],
+    "img_06_425614700": [
+      "test",
+      "val"
+    ]
+  },
+  "max_min_box_ratio": 1.7006369426751593
+}

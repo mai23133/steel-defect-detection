@@ -1,0 +1,146 @@
+{
+  "fingerprint": "d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d",
+  "policy": {
+    "version": 2,
+    "seed": 42,
+    "ratios": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "phash_distance": 6,
+    "thumbnail_mae": 2.5,
+    "grouping": "source token across views + exact/near connected components"
+  },
+  "original_shared_prefixes": {
+    "img_01_424799600": [
+      "test",
+      "train"
+    ],
+    "img_01_425007500": [
+      "train",
+      "val"
+    ],
+    "img_01_425392100": [
+      "train",
+      "val"
+    ],
+    "img_01_425501900": [
+      "test",
+      "train"
+    ],
+    "img_01_425503100": [
+      "train",
+      "val"
+    ],
+    "img_01_425503400": [
+      "test",
+      "train"
+    ],
+    "img_01_425503600": [
+      "train",
+      "val"
+    ],
+    "img_01_425609500": [
+      "train",
+      "val"
+    ],
+    "img_02_425501900": [
+      "train",
+      "val"
+    ],
+    "img_02_436164000": [
+      "train",
+      "val"
+    ],
+    "img_04_425501700": [
+      "train",
+      "val"
+    ],
+    "img_04_425501800": [
+      "train",
+      "val"
+    ],
+    "img_04_425502300": [
+      "train",
+      "val"
+    ],
+    "img_04_425622400": [
+      "train",
+      "val"
+    ],
+    "img_05_424798500": [
+      "test",
+      "train"
+    ],
+    "img_05_424799400": [
+      "train",
+      "val"
+    ],
+    "img_05_425503800": [
+      "train",
+      "val"
+    ],
+    "img_05_425505500": [
+      "test",
+      "train"
+    ],
+    "img_05_425608200": [
+      "train",
+      "val"
+    ],
+    "img_05_425614600": [
+      "train",
+      "val"
+    ],
+    "img_07_4406645900": [
+      "train",
+      "val"
+    ],
+    "img_08_424799400": [
+      "train",
+      "val"
+    ],
+    "img_08_425502600": [
+      "train",
+      "val"
+    ],
+    "img_08_425503800": [
+      "test",
+      "train"
+    ],
+    "img_08_425504800": [
+      "train",
+      "val"
+    ],
+    "img_08_425608200": [
+      "train",
+      "val"
+    ],
+    "img_05_425502900": [
+      "test",
+      "val"
+    ],
+    "img_06_425614700": [
+      "test",
+      "val"
+    ]
+  },
+  "original_exact_cross_split": [],
+  "original_cross_split_groups": 86,
+  "groups": 318,
+  "prepared_cross_split_groups": 0,
+  "prepared_cross_split_near_pairs": 0,
+  "image_pairs_examined": 250986,
+  "original_cross_split_near_pairs": 0,
+  "visual_review": "See docs/DATASET.md for original cross-split image pairs and observed edge geometry.",
+  "prepared_exact_cross_split": [],
+  "near_pairs": [],
+  "groups_per_split": {
+    "train": 225,
+    "val": 63,
+    "test": 30
+  },
+  "manifest": "/home/mai/Projects/steel-defect-detection/experiments/prepared/d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d/manifest.json",
+  "interpretation": "Source token may identify an acquisition across views. Physical workpiece identity is unconfirmed. Threshold search cannot exclude cropped or translated duplicates."
+}

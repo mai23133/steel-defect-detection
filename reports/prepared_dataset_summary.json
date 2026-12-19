@@ -1,0 +1,189 @@
+{
+  "names": {
+    "0": "crescent_gap",
+    "1": "punching_hole",
+    "2": "welding_line"
+  },
+  "source": {
+    "license": "CC BY 4.0",
+    "project": "steel-surface-defect-ejtjk",
+    "url": "https://universe.roboflow.com/ai-project-o9y8q/steel-surface-defect-ejtjk/dataset/1",
+    "version": 1,
+    "workspace": "ai-project-o9y8q"
+  },
+  "splits": {
+    "train": {
+      "images": 495,
+      "boxes": {
+        "crescent_gap": 220,
+        "welding_line": 374,
+        "punching_hole": 245
+      },
+      "empty_labels": [],
+      "missing_labels": []
+    },
+    "val": {
+      "images": 143,
+      "boxes": {
+        "crescent_gap": 63,
+        "welding_line": 107,
+        "punching_hole": 70
+      },
+      "empty_labels": [],
+      "missing_labels": []
+    },
+    "test": {
+      "images": 71,
+      "boxes": {
+        "welding_line": 53,
+        "crescent_gap": 31,
+        "punching_hole": 35
+      },
+      "empty_labels": [],
+      "missing_labels": []
+    }
+  },
+  "resolutions": {
+    "2048x1000": 709
+  },
+  "boxes": {
+    "crescent_gap": 314,
+    "punching_hole": 350,
+    "welding_line": 534
+  },
+  "issues": [],
+  "cross_split_duplicates": [],
+  "total_images": 709,
+  "fingerprint": "d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d",
+  "samples": [
+    [
+      "/home/mai/Projects/steel-defect-detection/experiments/prepared/d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d/train/images/test/img_01_424825700_00001_jpg.rf.b0111c5b7568dd280cb30cd084cc0558.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.631640625,
+            0.8902,
+            0.06796874999999991,
+            0.2195999999999999
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/experiments/prepared/d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d/train/images/test/img_01_424826100_00001_jpg.rf.1abc095ba96f0683561f3ff0ae05160b.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.642578125,
+            0.8682000000000001,
+            0.05859375,
+            0.2635999999999999
+          ]
+        ],
+        [
+          "welding_line",
+          [
+            0.833984375,
+            0.9852000000000001,
+            0.33203125,
+            0.029599999999999908
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/experiments/prepared/d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d/train/images/test/img_01_425006600_00001_jpg.rf.554651e635b79a5b99fd61dd6db04ede.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.34248046875,
+            0.8752000000000001,
+            0.06972656249999998,
+            0.2495999999999999
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/experiments/prepared/d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d/train/images/test/img_01_425503400_00017_jpg.rf.aaa6874e1a341007df5d56e21277333f.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.50302734375,
+            0.13019999999999998,
+            0.08613281250000004,
+            0.26039999999999996
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/experiments/prepared/d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d/train/images/test/img_02_3402617500_00787_jpg.rf.3bb9a30055f0cc8b303a477ba9568adf.jpg",
+      [
+        [
+          "crescent_gap",
+          [
+            0.0171875,
+            0.22449000000000002,
+            0.034375,
+            0.3841800000000001
+          ]
+        ],
+        [
+          "welding_line",
+          [
+            0.51416015625,
+            0.28067000000000003,
+            0.9716796875,
+            0.04453999999999996
+          ]
+        ],
+        [
+          "punching_hole",
+          [
+            0.99658203125,
+            0.4581,
+            0.0068359375,
+            0.05139999999999998
+          ]
+        ]
+      ]
+    ],
+    [
+      "/home/mai/Projects/steel-defect-detection/experiments/prepared/d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d/train/images/test/img_02_425505500_00018_jpg.rf.3dd6ae8bb7261f307adf37269f37dbe1.jpg",
+      [
+        [
+          "punching_hole",
+          [
+            0.990234375,
+            0.12571,
+            0.01953125,
+            0.08661999999999999
+          ]
+        ]
+      ]
+    ]
+  ],
+  "shared_filename_prefixes": {},
+  "max_min_box_ratio": 1.7006369426751593,
+  "content_fingerprint": "3634adc7658b1d8d9cad2ff3b2a79b08c3cecb8f900fd2b06de4a18d10ac6b77",
+  "original_fingerprint": "6076b2fbeb98d9ea168ba759055a471c67da30a665c8cbcc86971beb6c02dae7",
+  "groups": 318,
+  "policy": {
+    "version": 2,
+    "seed": 42,
+    "ratios": [
+      0.7,
+      0.2,
+      0.1
+    ],
+    "phash_distance": 6,
+    "thumbnail_mae": 2.5,
+    "grouping": "source token across views + exact/near connected components"
+  },
+  "normal_images": 0
+}

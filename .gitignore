@@ -1,0 +1,15 @@
+.venv/
+dataset/*
+!dataset/.gitkeep
+models/*
+!models/.gitkeep
+experiments/*
+!experiments/.gitkeep
+*.pt
+*.onnx
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.env*
+.streamlit/secrets.toml
+.aws/
