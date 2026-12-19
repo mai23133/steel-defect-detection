@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 3
+names: ['crescent_gap', 'punching_hole', 'welding_line']
+
+roboflow:
+  workspace: ai-project-o9y8q
+  project: steel-surface-defect-ejtjk
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/ai-project-o9y8q/steel-surface-defect-ejtjk/dataset/1

@@ -1,6 +1,5 @@
 .venv/
-dataset/*
-!dataset/.gitkeep
+dataset/data.local.yaml
 models/*
 !models/.gitkeep
 experiments/*
@@ -13,3 +12,5 @@ __pycache__/
 .env*
 .streamlit/secrets.toml
 .aws/
+# Private transfer archives and the recipient's reference manifest.
+handoff/
