@@ -1,0 +1,25 @@
+{
+  "config": {
+    "model": "yolo26n.pt",
+    "epochs": 50,
+    "imgsz": 640,
+    "batch": 2,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "seed": 42,
+    "workers": 2,
+    "device": 0,
+    "deterministic": true,
+    "project": "experiments",
+    "name": "baseline",
+    "patience": 20,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "fliplr": 0.5,
+    "mixup": 0.0,
+    "save": true
+  },
+  "fingerprint": "d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d",
+  "weights": "/home/mai/Projects/steel-defect-detection/experiments/baseline/weights/best.pt",
+  "val_map": 0.616956046993898
+}

@@ -24,7 +24,7 @@ python -m src.check_environment
 
 ## ตรวจและเตรียมข้อมูล
 
-ดาวน์โหลด YOLO export จาก [Roboflow dataset v1](https://universe.roboflow.com/ai-project-o9y8q/steel-surface-defect-ejtjk/dataset/1) สำหรับเครื่องนี้มีไฟล์แล้ว ใช้คำสั่งตามลำดับ
+ใน dataset/ มี YOLO export พร้อมภาพและ labels จาก [Roboflow dataset v1](https://universe.roboflow.com/ai-project-o9y8q/steel-surface-defect-ejtjk/dataset/1) หากต้องการตรวจข้อมูลแยก ใช้คำสั่งตามลำดับ
 
 ```fish
 python -m src.validate_dataset
@@ -34,17 +34,17 @@ python -m pytest -q
 
 คำสั่งแรกให้ exit code 1 สำหรับ export รุ่นนี้เพราะเจอ polygon หนึ่งแถว เปิด reports/dataset_summary.json ตรวจตำแหน่ง แล้วรันคำสั่งที่สองเพื่อสร้างกราฟและชุดข้อมูลแยกตามกลุ่มแหล่งที่มาด้วย seed 42 พร้อมแปลง polygon เป็นกรอบ ดู [ข้อมูลและวิธีนับ](docs/DATASET.md) และ notebooks/01 ถึง 05 สำหรับฝึกทีละขั้นตอน
 
-## เทรนและเลือกโมเดล
+## เริ่ม Hyperparameter Tuning หลัง clone
 
-เริ่มเมื่อพร้อมใช้ทรัพยากร คำสั่งต่อไปนี้ใช้ device 0 ตาม baseline บน CPU ให้เพิ่ม --device cpu ทั้งใน train และ tune ใช้ชื่อ smoke_test แยกจากการทดลองจริง การโหลด pretrained ครั้งแรกต้องมีอินเทอร์เน็ตหรือวาง yolo26n.pt และ yolo26s.pt ที่ root
+Baseline YOLO26n เทรนครบ 50 epochs แล้ว ประเมิน best.pt บน prepared validation 143 ภาพ 240 instances ได้ mAP50-95 **0.616956** และ Recall **0.941** ผลรายคลาสและแหล่งข้อมูลอยู่ใน [รายงาน Baseline](reports/baseline_report.md)
+
+- **ทีม tuning** หลัง clone ให้ติดตั้ง dependencies บนเครื่อง NVIDIA ตาม [คู่มือ Run 2–4](docs/HANDOFF_TUNING.md) ตรวจการนำเข้า baseline ด้วยคำสั่งด้านล่าง โปรแกรมจะแสดงสถานะ pending ของ run ที่ยังขาด
 
 ```fish
-python -m src.train --config configs/baseline.yaml --epochs 1 --name smoke_test
-python -m src.train --config configs/baseline.yaml
-python -m src.tune --config configs/experiments.yaml
+python -m src.tune --config configs/experiments.yaml --check-only
 ```
 
-ปรับ --model, --epochs, --imgsz, --batch, --device และ --name ได้ เลือกบางการทดลองด้วย --run longer เป็นต้น คำสั่ง tune ใช้ผล baseline ที่ตรงกัน เลือกจาก validation แล้วคัดลอก checkpoint ไป models/best.pt พร้อมเหตุผลใน selection.json ดู [วิธีเปรียบเทียบ](docs/EXPERIMENTS.md)
+เมื่อทีมพร้อมเริ่มทดลอง ให้รัน `python -m src.tune --config configs/experiments.yaml --run longer` แล้วทำ lower_lr และ small ตามลำดับ ใช้ validation mAP50-95 เป็น primary metric และเทียบ Recall รายคลาส บันทึกเหตุผลการเลือกเมื่อครบสี่ชุด
 
 ## ประเมิน ส่งออก และเปิดเว็บ
 

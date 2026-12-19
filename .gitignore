@@ -5,6 +5,14 @@ models/*
 experiments/*
 !experiments/.gitkeep
 *.pt
+!/yolo26n.pt
+!/yolo26s.pt
+!/experiments/baseline/
+/experiments/baseline/*
+!/experiments/baseline/completed.json
+!/experiments/baseline/weights/
+/experiments/baseline/weights/*
+!/experiments/baseline/weights/best.pt
 *.onnx
 __pycache__/
 .pytest_cache/

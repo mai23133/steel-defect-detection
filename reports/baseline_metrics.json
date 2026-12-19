@@ -1,0 +1,54 @@
+{
+  "fingerprint": "d4911edbd6135f7555a0ce10a0e5a4c24c171990b79a5d26a461778e97f4354d",
+  "run": "baseline",
+  "original_val_map": 0.616956046993898,
+  "validation": {
+    "settings": {
+      "split": "val",
+      "imgsz": 640,
+      "batch": 2,
+      "device": 0,
+      "rect": true,
+      "conf": 0.001,
+      "iou": 0.7,
+      "augment": false,
+      "quantize": null
+    },
+    "ultralytics": "8.4.249",
+    "checkpoint_sha256": "5f26fd8ecd943cfb0e176b3748103195ea0a9b9f8e7c46af4a6faf7530aac075",
+    "precision": 0.9151498624787067,
+    "recall": 0.94139346288879,
+    "mAP50": 0.9494757871016697,
+    "mAP50_95": 0.616956046993898,
+    "per_class": {
+      "crescent_gap": {
+        "instances": 63,
+        "precision": 0.9914519911182773,
+        "recall": 0.9841269841269841,
+        "AP50": 0.9985439720442632,
+        "AP50_95": 0.8747589283315212
+      },
+      "punching_hole": {
+        "instances": 70,
+        "precision": 0.8977710528731209,
+        "recall": 0.9428571428571428,
+        "AP50": 0.9759089588689548,
+        "AP50_95": 0.5548641370344133
+      },
+      "welding_line": {
+        "instances": 107,
+        "precision": 0.8562265434447216,
+        "recall": 0.897196261682243,
+        "AP50": 0.8739744303917913,
+        "AP50_95": 0.421245075615759
+      }
+    }
+  },
+  "validation_images": 143,
+  "validation_instances": 240,
+  "epochs_completed": 50,
+  "training_hours": 0.296,
+  "checkpoint_bytes": 5434309,
+  "manifest_sha256": "3e779a7ed8fc75d9e9db48da9ebf1d69371ecb75238d7c91a0a430683952925a",
+  "provenance": "Original standalone mAP50-95 from completed.json; per-class and aggregate metrics reproduced with validate_best on the same saved checkpoint and validation split."
+}

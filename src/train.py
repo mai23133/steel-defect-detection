@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .common import config, save
 from .validate_dataset import audit
+from .validation import validate_best
 
 
 def training_data():
@@ -50,20 +51,13 @@ def train(cfg, data, fingerprint):
     best = run / "weights/best.pt"
     if not (run / "weights/last.pt").is_file():
         raise FileNotFoundError("Missing last.pt")
-    metrics = YOLO(best).val(
-        data=data,
-        split="val",
-        imgsz=cfg["imgsz"],
-        batch=cfg["batch"],
-        device=cfg["device"],
-        project=str(run),
-        name="validation",
-    )
+    validation = validate_best(best, data, cfg, run)
     result = dict(
         config=cfg,
         fingerprint=fingerprint,
-        weights=str(best),
-        val_map=float(metrics.box.map),
+        weights=str(Path(cfg["project"]) / cfg["name"] / "weights/best.pt"),
+        validation=validation,
+        val_map=validation["mAP50_95"],
     )
     save(run / "completed.json", result)
     return result

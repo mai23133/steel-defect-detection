@@ -195,3 +195,47 @@ def test_all_experiments_use_batch_two():
     assert baseline["batch"] == 2
     for changes in spec["runs"].values():
         assert (baseline | spec["shared"] | changes)["batch"] == 2
+
+
+def test_restore_relocated_baseline_uses_local_weights(tmp_path, monkeypatch):
+    import hashlib
+    import json
+    from src.tune import restore
+    from src.validation import protocol
+    from importlib.metadata import version
+
+    cfg = dict(name="baseline", imgsz=640, batch=2, device=0)
+    marker = tmp_path / "completed.json"
+    marker.write_text(
+        json.dumps(
+            dict(
+                config=cfg,
+                fingerprint="fixture",
+                val_map=0.5,
+                weights="/previous/machine/best.pt",
+            )
+        )
+    )
+    best = tmp_path / "weights/best.pt"
+
+    # Supply checkpoint bytes through a mock; the unit test never loads a model.
+    def local_bytes(path):
+        assert path == best
+        return b"fixture"
+
+    monkeypatch.setattr(Path, "read_bytes", local_bytes)
+    reference = dict(
+        original_val_map=0.5,
+        validation=dict(
+            settings=protocol(cfg),
+            ultralytics=version("ultralytics"),
+            mAP50_95=0.5,
+            checkpoint_sha256=hashlib.sha256(b"fixture").hexdigest(),
+        ),
+    )
+    assert restore(marker, cfg, "fixture", reference)["weights"] == str(best)
+    with pytest.raises(ValueError, match="fingerprint"):
+        restore(marker, cfg, "changed", reference)
+    reference["validation"]["settings"]["split"] = "test"
+    with pytest.raises(ValueError, match="protocol"):
+        restore(marker, cfg, "fixture", reference)

@@ -1,3 +1,4 @@
+baseline_reference: reports/baseline_metrics.json
 baseline: configs/baseline.yaml
 shared: {batch: 2}
 runs:
