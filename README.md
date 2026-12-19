@@ -39,6 +39,7 @@ python -m pytest -q
 Baseline YOLO26n เทรนครบ 50 epochs แล้ว ประเมิน best.pt บน prepared validation 143 ภาพ 240 instances ได้ mAP50-95 **0.616956** และ Recall **0.941** ผลรายคลาสและแหล่งข้อมูลอยู่ใน [รายงาน Baseline](reports/baseline_report.md)
 
 - **ทีม tuning** หลัง clone ให้ติดตั้ง dependencies บนเครื่อง NVIDIA ตาม [คู่มือ Run 2–4](docs/HANDOFF_TUNING.md) ตรวจการนำเข้า baseline ด้วยคำสั่งด้านล่าง โปรแกรมจะแสดงสถานะ pending ของ run ที่ยังขาด
+- **ทีมเว็บ** รับ handoff/webapp.tar.gz แล้วเปิด Streamlit ด้วย baseline checkpoint ตาม [คู่มือ Web App](docs/HANDOFF_WEBAPP.md) พัฒนาได้บน CPU ระหว่างที่อีกเครื่องเทรน
 
 ```fish
 python -m src.tune --config configs/experiments.yaml --check-only

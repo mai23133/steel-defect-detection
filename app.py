@@ -12,7 +12,11 @@ st.set_page_config(page_title="Steel Surface Inspection System", layout="wide")
 st.title("Steel Surface Inspection System")
 preview = os.environ.get("STEEL_PREVIEW") == "1"
 weights = Path("models/best.pt")
-if preview:
+baseline = os.environ.get("STEEL_MODEL") == "baseline"
+if baseline:
+    weights = Path("experiments/baseline/weights/best.pt")
+    st.info("Baseline · YOLO26n · 50 epochs · ใช้พัฒนาเว็บระหว่างรอผล tuning")
+elif preview:
     weights = Path("experiments/smoke_grouped_v2/weights/best.pt")
     st.info("โหมดทดลองบน CPU · ใช้ smoke model ที่เทรนเพียง 1 epoch สำหรับลองขั้นตอนตรวจภาพ")
 
@@ -33,7 +37,7 @@ with st.sidebar:
     )
     confidence = st.slider("Confidence threshold", 0.0, 1.0, 0.25)
     st.write(str(weights), f"{weights.stat().st_size / 2**20:.1f} MiB")
-    if not preview and Path("models/selection.json").is_file():
+    if not baseline and not preview and Path("models/selection.json").is_file():
         st.caption(
             "Experiment · "
             + json.loads(Path("models/selection.json").read_text())["config"]["name"]
