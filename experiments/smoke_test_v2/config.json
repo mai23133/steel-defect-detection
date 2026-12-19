@@ -1,0 +1,20 @@
+{
+  "model": "yolo26n.pt",
+  "epochs": 1,
+  "imgsz": 640,
+  "batch": 2,
+  "optimizer": "SGD",
+  "lr0": 0.01,
+  "seed": 42,
+  "workers": 2,
+  "device": 0,
+  "deterministic": true,
+  "project": "experiments",
+  "name": "smoke_test_v2",
+  "patience": 20,
+  "mosaic": 1.0,
+  "close_mosaic": 10,
+  "fliplr": 0.5,
+  "mixup": 0.0,
+  "save": true
+}
