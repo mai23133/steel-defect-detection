@@ -1,10 +1,12 @@
 torch>=2.4
 torchvision
 ultralytics==8.4.249
-streamlit>=1.40,<2
+streamlit>=1.68,<2
 numpy
-Pillow
+Pillow>=10.1
 PyYAML
 matplotlib
 onnx
 onnxruntime
+plotly>=5.24,<7
+pandas

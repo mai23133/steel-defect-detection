@@ -2,7 +2,40 @@
 
 โครงงานทีมวิทยาการคอมพิวเตอร์สำหรับตรวจพื้นผิวแผ่นเหล็ก ผู้ตรวจต้องการทราบทั้งประเภทและตำแหน่งตำหนิ ระบบใช้ YOLO26 ทำ transfer learning จากภาพ Roboflow และแสดงกรอบบนภาพผ่าน Streamlit ขอบเขตการตรวจจำกัดตาม class mapping ใน export ดูโจทย์งานทีมใน [Project specification](docs/PROJECT_SPEC.md)
 
-## เตรียมเครื่อง
+## เปิด Dashboard บน Windows ด้วย PowerShell
+
+เตรียม Git และ Python 3.12 แบบ 64-bit พร้อม Python Launcher (`py`) แล้วเปิด PowerShell หากยังไม่มีโครงการในเครื่อง ให้ดาวน์โหลด branch ที่มี Dashboard และเข้าโฟลเดอร์โครงการ
+
+```powershell
+git clone --branch feature/inspection-dashboard https://github.com/mai23133/steel-defect-detection.git
+cd steel-defect-detection
+py -3.12 --version
+```
+
+หากมีโครงการอยู่แล้ว ให้เปิด PowerShell ในโฟลเดอร์ที่มี `app.py` ของ branch นี้ สร้าง virtual environment บน Windows แล้วติดตั้ง dependencies ครั้งแรก คำสั่งด้านล่างเรียก Python ใน environment โดยตรง จึงใช้ได้แม้ PowerShell จำกัดการรัน activation script
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+**สำหรับ NVIDIA GPU** ในขั้นตอนติดตั้ง torch และ torchvision ให้เลือก Windows, Pip และ CUDA ที่ตรงกับ driver จาก [PyTorch installer](https://pytorch.org/get-started/locally/) แล้วใช้ `.\.venv\Scripts\python.exe -m pip` เรียกคำสั่งติดตั้งแทน `pip` ตรวจด้วยคำสั่งด้านล่าง เมื่อได้ `True` จะเลือก CUDA ใน sidebar ได้
+
+```powershell
+.\.venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available())"
+```
+
+**เปิดเว็บครั้งแรกและครั้งถัดไป** รันจากโฟลเดอร์ที่มี `app.py`
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
+
+เปิด Local URL ที่ PowerShell แสดง โดยปกติคือ [localhost:8501](http://localhost:8501) ไปที่ **Inspection → Sample Images → Multiple Classes → Run Inspection** เว็บจะเลือก Run 02 เมื่อมี `experiments/run_02/weights/best.pt` และแสดงภาพผลตรวจกับตารางตำหนิ กด `Ctrl+C` ใน PowerShell เพื่อปิดเว็บ
+
+## เตรียมเครื่องบน Linux ด้วย Fish
 
 เปิด Fish terminal ที่ root ของโครงการ เลือก .venv/bin/python เป็น interpreter ใน VS Code เครื่องนี้มี .venv แล้ว สำหรับเครื่องใหม่ใช้คำสั่งต่อไปนี้ (ต้องมี uv และ Python 3.12)
 
@@ -57,7 +90,7 @@ python -m streamlit run app.py
 
 Precision บอกสัดส่วนการตรวจพบที่ถูกต้อง Recall บอกสัดส่วนตำหนิจริงที่ตรวจพบ ส่วน mAP50-95 เฉลี่ย AP หลายระดับ IoU ตรวจรายคลาส เวลา inference และขนาดไฟล์ได้ใน reports/evaluation.json ดู confusion matrix ในโฟลเดอร์ที่รายงานระบุ หากไม่มี test ให้รายงานข้อจำกัดนั้น เลือก --split val เมื่อต้องการวิเคราะห์ validation
 
-แอปรับไฟล์หรือกล้อง ปรับ confidence แล้วดาวน์โหลดภาพและ JSON ได้ ผล NO DEFECT DETECTED หมายถึงไม่มี detection ที่ผ่าน threshold ในภาพนั้น การประเมินผ่านมาตรฐานต้องใช้เกณฑ์ตรวจรับต่างหาก ดู [การส่งมอบและ license](docs/DEPLOYMENT.md)
+Dashboard รองรับภาพตัวอย่างจริง การอัปโหลดและกล้อง เลือก Run 02 เป็นค่าเริ่มต้นเมื่อมี checkpoint ใช้ Compare Models เทียบผลบนภาพเดียวกัน และ Model Performance สำหรับผล validation ดูขั้นตอนสาธิตและการส่งออกใน [คู่มือ Dashboard](docs/HANDOFF_WEBAPP.md) ผล NO DEFECT DETECTED หมายถึงไม่มี detection ที่ผ่าน threshold ในภาพนั้น การประเมินผ่านมาตรฐานต้องใช้เกณฑ์ตรวจรับต่างหาก ดู [การส่งมอบและ license](docs/DEPLOYMENT.md)
 
 ## แก้ปัญหา
 
