@@ -1,82 +1,65 @@
-import io
-import json
 import os
-from pathlib import Path
 
 import streamlit as st
 import torch
 
-from src.predict import load_model, predict, read_image
+from src.model_manager import CLASSES, RUNS, available_models, preferred
+from src.performance import read
+from src.ui import comparison, history, inspection, performance
 
-st.set_page_config(page_title="Steel Surface Inspection System", layout="wide")
-st.title("Steel Surface Inspection System")
-preview = os.environ.get("STEEL_PREVIEW") == "1"
-weights = Path("models/best.pt")
-baseline = os.environ.get("STEEL_MODEL") == "baseline"
-if baseline:
-    weights = Path("experiments/baseline/weights/best.pt")
-    st.info("Baseline · YOLO26n · 50 epochs · ใช้พัฒนาเว็บระหว่างรอผล tuning")
-elif preview:
-    weights = Path("experiments/smoke_grouped_v2/weights/best.pt")
-    st.info("โหมดทดลองบน CPU · ใช้ smoke model ที่เทรนเพียง 1 epoch สำหรับลองขั้นตอนตรวจภาพ")
-
-
-@st.cache_resource
-def cached_model(path, modified):
-    # Timestamp invalidates the cache when a new checkpoint is selected.
-    return load_model(path)
-
-
-if not weights.exists():
-    st.warning(f"ยังไม่มี {weights} สำหรับตรวจภาพ")
-    st.stop()
+os.environ["YOLO_OFFLINE"] = "true"
+st.set_page_config(page_title="Steel Surface Inspection", layout="wide")
+st.html("""
+<style>
+.stMainBlockContainer {max-width: 1560px; padding-top: 2.7rem;}
+.inspection-header {background:#102942; border-left:6px solid #458cff; border-radius:8px;
+                    padding:1.3rem 1.8rem; margin-bottom:1rem;}
+.inspection-header h1 {font-size:clamp(1.8rem,3vw,3rem); color:white; padding:0; line-height:1.25;}
+.inspection-header p {color:#bed8fa; font-size:1rem; margin:0 0 .35rem;}
+[data-testid="stMetric"] {background:#eff4fa; border-radius:6px; padding:12px 16px;}
+[role="tab"] p {font-weight:600; font-size:1rem;}
+</style>
+<section class="inspection-header"><p>Industrial quality inspection</p><h1>Steel surface inspection</h1></section>
+""")
+models = available_models()
+default = preferred(models)
 with st.sidebar:
     st.header("Inspection settings")
-    device = st.selectbox(
-        "Device", ["cpu", "0"] if not preview and torch.cuda.is_available() else ["cpu"]
-    )
-    confidence = st.slider("Confidence threshold", 0.0, 1.0, 0.25)
-    st.write(str(weights), f"{weights.stat().st_size / 2**20:.1f} MiB")
-    if not baseline and not preview and Path("models/selection.json").is_file():
-        st.caption(
-            "Experiment · "
-            + json.loads(Path("models/selection.json").read_text())["config"]["name"]
-        )
-mode = st.radio("Image source", ["Upload", "Camera"], horizontal=True)
-source = (
-    st.file_uploader("Inspection image", type=["jpg", "jpeg", "png"])
-    if mode == "Upload"
-    else st.camera_input("Capture surface")
-)
-if source:
-    try:
-        image = read_image(source)
-        result = predict(
-            cached_model(str(weights), weights.stat().st_mtime_ns),
-            image,
-            confidence,
-            device,
-        )
-    except Exception as exc:
-        st.error(f"Inspection failed · {exc}")
-        st.stop()
-    left, right = st.columns(2)
-    left.image(image, caption="Original image")
-    right.image(result["annotated"], caption="Detection result")
-    st.subheader("DEFECT DETECTED" if result["count"] else "NO DEFECT DETECTED")
-    st.caption("ผลขึ้นกับภาพและ confidence threshold ต้องประเมินมาตรฐานชิ้นงานแยกต่างหาก")
-    a, b = st.columns(2)
-    a.metric("Defects", result["count"])
-    b.metric("Inference time", f"{result['inference_ms']:.1f} ms")
-    st.dataframe(result["detections"])
-    buf = io.BytesIO()
-    result["annotated"].save(buf, format="PNG")
-    st.download_button(
-        "Download annotated image", buf.getvalue(), "inspection.png", "image/png"
-    )
-    st.download_button(
-        "Download detections",
-        json.dumps(result["detections"]),
-        "detections.json",
-        "application/json",
-    )
+    model = st.selectbox("Model selection", list(models), index=list(models).index(default) if default else None,
+                         placeholder="No local checkpoint")
+    if "Run 02" not in models:
+        st.warning("Run 02 is unavailable. Select an installed checkpoint." if models else "No local checkpoints available.")
+    missing = [name for name in RUNS if name not in models]
+    if missing:
+        st.caption("Unavailable · " + ", ".join(missing))
+    if model == "Smoke preview":
+        st.info("Smoke preview · development checkpoint")
+    if model == "Selected checkpoint":
+        selection = read("models/selection.json") or {}
+        st.caption("Selected experiment · " + selection.get("config", {}).get("name", "N/A"))
+    if model:
+        st.caption(str(models[model]))
+    threshold = st.slider("Confidence threshold", 0.01, 1.0, 0.25, 0.01)
+    review = st.slider("Review threshold", 0.01, 1.0, 0.65, 0.01)
+    size = st.selectbox("Image size (px)", [640, 960, 1280])
+    devices = ["CPU", "CUDA"] if torch.cuda.is_available() and model != "Smoke preview" else ["CPU"]
+    device = st.selectbox("Device", devices)
+    if len(devices) == 1:
+        st.caption("CPU mode · CUDA unavailable or disabled")
+    classes = st.multiselect("Filter defect classes", CLASSES, default=CLASSES)
+    boxes = st.toggle("Show bounding boxes", True)
+    scores = st.toggle("Show confidence", True)
+
+config = {"Model name": model, "Checkpoint": str(models[model]) if model else None,
+          "Confidence threshold": threshold, "Review threshold": review, "Image size": size,
+          "Device": device, "Classes": classes}
+st.session_state.setdefault("history", [])
+tabs = st.tabs(["Inspection", "Model Comparison", "Model Performance", "Inspection History"])
+with tabs[0]:
+    selected = inspection.render(models, config, boxes, scores)
+with tabs[1]:
+    comparison.render(models, config, selected)
+with tabs[2]:
+    performance.render()
+with tabs[3]:
+    history.render()
